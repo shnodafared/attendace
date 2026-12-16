@@ -253,10 +253,6 @@ details summary{cursor:pointer;font-size:13px;color:#555;margin-top:10px}
       <input type="file" id="restoreFile" accept=".json,application/json" style="display:none">
       <p class="small">البيانات بتتزامن في السحابة مع كل اللي معاهم صلاحية، وكمان محفوظة على الجهاز. خد نسخة بعد كل اجتماع برضه.</p>
     </div>
-    <div class="card"><h3>ربط Google Sheets (اختياري)</h3>
-      <div class="row"><input id="gsUrl" placeholder="رابط Apps Script (بينتهي بـ /exec)"><button id="gsBtn">حفظ</button></div>
-      <p class="small">بيشتغل لما التطبيق يتفتح كموقع عادي على استضافتك. كل حضور بيتبعت كصف جديد في الشيت.</p>
-    </div>
     <div class="card">
       <div class="row"><button class="r" id="delAllBtn">مسح كل البيانات - بيطلب باسورد الأدمن + تأكيد</button></div>
       <p class="small">بيمسح سجلات الحضور بس، والأسماء بتفضل.</p>
@@ -493,7 +489,6 @@ async function addName(){
   ['nName','nPhone','nBirth','nPriest','nLike','nNote'].forEach(x=>$(x).value='');
   save();
 }
-function gsPush(r){const u=localStorage.getItem('beso_gs');if(!u)return;try{fetch(u,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({iso:r.iso,day:r.day,date:r.date,time:r.time,name:r.name,status:r.status,by:r.by})}).catch(()=>{})}catch(e){}}
 function mark(p,status){
   const ex=recs.find(r=>isToday(r)&&sameP(r,p));
   if(ex){
@@ -503,7 +498,7 @@ function mark(p,status){
   }
   const d=new Date();
   const rec={id:p.id,name:p.name,iso:isoOf(d),day:d.toLocaleDateString('ar-EG',{weekday:'long'}),date:d.toLocaleDateString('ar-EG'),time:d.toLocaleTimeString('ar-EG'),status:status,by:sess?sess.name:'',ts:d.getTime()};
-  recs.unshift(rec);save();gsPush(rec);
+  recs.unshift(rec);save();
   setMsg('تم تسجيل '+p.name+' - '+status,true);
   setLast('ok','✅ <b>'+esc(p.name)+'</b> - '+esc(status)+'<br>'+esc(rec.day)+' '+esc(rec.date)+' - الساعة '+esc(rec.time));
   beep(true);return true;
@@ -827,8 +822,6 @@ $('qrPng').onclick=()=>{if(qrCur)dlCard(qrCur)};
 $('cSearch').addEventListener('input',renderCodes);
 if(!window.claude){$('printBtn').hidden=false;$('printBtn').onclick=()=>window.print()}
 $('eSave').onclick=saveEdit;$('eCancel').onclick=()=>$('editDlg').close();
-$('gsUrl').value=localStorage.getItem('beso_gs')||'';
-$('gsBtn').onclick=()=>{store('beso_gs',$('gsUrl').value.trim());alert('اتحفظ')};
 $('passBtn').onclick=changePass;$('upassBtn').onclick=changeUserPass;$('phoneBtn').onclick=changePhone;
 $('backupBtn').onclick=backup;
 $('restoreBtn').onclick=()=>$('restoreFile').click();
@@ -844,7 +837,8 @@ $('recBody').addEventListener('click',async e=>{
 });
 
 /* ================= المزامنة السحابية والكروت ================= */
-let qrCur=null,DB=null,syncReady=false,cloudErr=false;
+const GS_URL='https://script.google.com/macros/s/AKfycbwtLZvFc1Rd-MKXssVlHEahEeXdX1eUYWuJmQ3zMjEksHbOaXsHTj7yOWkutpZIhaU/exec';
+let qrCur=null,DB=null,syncReady=false,cloudErr=false,SHEET=false,lastSend=0,lastSig='';
 const remote={n:new Map(),p:new Map(),r:new Map()};
 const COLS={n:'names',p:'private',r:'recs'};
 const J=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,kk)=>(o[kk]=x[kk],o),{}):x);
@@ -853,6 +847,7 @@ function setCloud(t){const e=$('cloudLine');if(e)e.textContent=t}
 function onCloudErr(){cloudErr=true;setCloud('⚠️ في بيانات مقدرتش أحفظها في السحابة - محتاج صلاحية مساهم (والبيانات الخاصة محتاجة Editor)')}
 function recKey(r){if(!r.key)r.key=r.ts?r.ts+'_'+r.id:'o'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);return r.key}
 function pushDiff(){
+  if(SHEET){pushSheet();return}
   if(!DB||!syncReady)return;
   const want={n:new Map(),p:new Map(),r:new Map()};
   names.forEach(n=>{const id=String(n.id);want.n.set(id,{id:n.id,code:n.code,name:n.name});const pr={phone:n.phone,birth:n.birth,priest:n.priest,like:n.like,note:n.note};if(Object.values(pr).some(Boolean))want.p.set(id,pr)});
@@ -873,10 +868,47 @@ function applyRemote(){
   store('beso_names',names);store('beso_recs',recs);store('beso_nid',String(nextId));
   render();if(curSec==='codes')renderCodes();
 }
+function sheetSend(ops){
+  fetch(GS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({ops:ops})}).catch(()=>setCloud('⚠️ مفيش اتصال بالشيت'));
+}
+function pushSheet(){
+  if(!SHEET||!syncReady)return;
+  const ops=[],wN=new Map(),wR=new Map();
+  names.forEach(n=>wN.set(String(n.id),clone(n)));
+  recs.forEach(r=>wR.set(recKey(r),clone(r)));
+  [['names',wN,remote.n],['recs',wR,remote.r]].forEach(([t,w,rm])=>{
+    w.forEach((v,id)=>{if(J(rm.get(id))!==J(v)){rm.set(id,v);ops.push({op:'set',t:t,id:id,data:v})}});
+    rm.forEach((v,id)=>{if(!w.has(id)){rm.delete(id);ops.push({op:'del',t:t,id:id})}});
+  });
+  if(!ops.length)return;
+  lastSend=Date.now();
+  for(let i=0;i<ops.length;i+=40)sheetSend(ops.slice(i,i+40));
+}
+async function sheetPull(first){
+  try{
+    const r=await fetch(GS_URL,{cache:'no-store'});const d=await r.json();
+    if(!first&&Date.now()-lastSend<7000)return;
+    const sig=J(d);
+    if(syncReady&&sig===lastSig){setCloud('☁️ متزامن مع Google Sheets - '+new Date().toLocaleTimeString('ar-EG'));return}
+    lastSig=sig;
+    remote.n=new Map((d.names||[]).map(n=>[String(n.id),n]));
+    remote.r=new Map((d.recs||[]).map(x=>[recKey(x),x]));
+    if(!syncReady){
+      syncReady=true;
+      if(remote.n.size===0&&remote.r.size===0&&(names.length||recs.length))pushSheet();else applyRemote();
+    }else applyRemote();
+    setCloud('☁️ متزامن مع Google Sheets - '+new Date().toLocaleTimeString('ar-EG'));
+  }catch(e){setCloud('⚠️ مفيش اتصال بالشيت - البيانات على الجهاز ده بس')}
+}
+function initSheet(){
+  SHEET=true;setCloud('☁️ بيتصل بالشيت...');
+  sheetPull(true);
+  setInterval(()=>{if(!document.hidden)sheetPull(false)},8000);
+}
 async function initCloud(){
   let db=null;
   try{db=window.claude?await claude.use('db'):null}catch(e){}
-  if(!db){setCloud('💾 البيانات على الجهاز ده بس (ادخل بحساب Claude عشان تتزامن)');return}
+  if(!db){if(!window.claude){initSheet();return}setCloud('💾 البيانات على الجهاز ده بس (ادخل بحساب Claude عشان تتزامن)');return}
   DB=db;setCloud('☁️ بيتصل بالسحابة...');
   const got={};
   ['n','p','r'].forEach(k=>{
