@@ -6,7 +6,7 @@
 <title>اجتماع الرجل - حضور المخدومين</title>
 <meta name="claude:search" content="تطبيق لتسجيل حضور المخدومين في اجتماع كنسي. بيسجل الحضور بالاسم أو بمسح كود QR بالكاميرا، وفيه سجل حضور وتقرير شهري وأكواد QR للطباعة ووسوم موسمية بالرسومات. شبيه بتطبيقات حضور الفصول وإدارة الأعضاء.">
 <style>
-:root{--main:#0f2a4d;--bg:#f2f4f8;--tint:#eef3ff;--hero:#fff;--ht:#222}
+:root{--main:#6d1a36;--bg:#f8f2f4;--tint:#f6e7ec;--hero:#fff;--ht:#222}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:#222;display:flex;min-height:100vh;transition:background .3s}
@@ -30,8 +30,8 @@ main{flex:1;padding:14px;max-width:1050px;margin:auto;width:100%;min-width:0;pos
 .bg-art{position:fixed;inset:0;pointer-events:none;opacity:.07;font-size:120px;display:flex;flex-wrap:wrap;justify-content:space-around;align-content:space-around;z-index:0;overflow:hidden}
 #fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:45}
 #fx .p{position:absolute;top:-10%;will-change:transform,opacity;animation-iteration-count:infinite}
-@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}10%{opacity:.6}90%{opacity:.6}100%{transform:translate3d(var(--dx,30px),112vh,0) rotate(360deg);opacity:0}}
-@keyframes rise{0%{transform:translate3d(0,112vh,0) rotate(0);opacity:0}10%{opacity:.6}90%{opacity:.6}100%{transform:translate3d(var(--dx,30px),-12vh,0) rotate(200deg);opacity:0}}
+@keyframes fall{0%{transform:translate3d(0,-10vh,0) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.85}100%{transform:translate3d(var(--dx,30px),112vh,0) rotate(360deg);opacity:0}}
+@keyframes rise{0%{transform:translate3d(0,112vh,0) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.85}100%{transform:translate3d(var(--dx,30px),-12vh,0) rotate(200deg);opacity:0}}
 @keyframes twinkle{0%,100%{opacity:.1;transform:scale(.7)}50%{opacity:.7;transform:scale(1.2)}}
 @media(prefers-reduced-motion:reduce){#fx{display:none}}
 .card{background:#fff;border-radius:13px;padding:13px;margin:12px 0;box-shadow:0 2px 8px #0001;position:relative;border-top:4px solid var(--main)}
@@ -88,8 +88,76 @@ body.loggedout #login{display:flex}
 .lbody label{display:flex;gap:6px;align-items:center;font-size:13px;margin-bottom:10px}
 details summary{cursor:pointer;font-size:13px;color:#555;margin-top:10px}
 @media(max-width:750px){body{flex-direction:column}aside{width:100%;height:auto;position:static}}
+/* زينة الأوسمة */
+:root{--l1:#a83255;--l2:#c8a24a}
+body{background:linear-gradient(180deg,var(--tint),var(--bg) 60%) fixed}
+aside{background:linear-gradient(180deg,var(--main),color-mix(in srgb,var(--main) 55%,#000))}
+.hero,.lhead{padding:38px 18px 118px}
+.hero{border:3px solid var(--l2);border-radius:22px;box-shadow:0 10px 30px color-mix(in srgb,var(--main) 40%,transparent)}
+.scene{height:112px}
+.hero::before,.lhead::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 22%,#ffffff55,transparent 48%);pointer-events:none}
+.hero::after,.lhead::after{content:"";position:absolute;top:0;left:0;right:0;height:26px;pointer-events:none;background:radial-gradient(circle at 24px 15px,var(--l1) 6px,color-mix(in srgb,var(--l1) 35%,transparent) 9px,transparent 12px) 0 0/48px 26px,radial-gradient(circle at 24px 10px,var(--l2) 5px,color-mix(in srgb,var(--l2) 35%,transparent) 8px,transparent 11px) 24px 0/48px 26px}
+.hero .art,.lhead .art{font-size:62px;filter:drop-shadow(0 4px 10px #0006)}
+.hero h1{font-size:36px;text-shadow:0 2px 12px #0004}
+.card{border-top-width:6px;box-shadow:0 6px 18px color-mix(in srgb,var(--main) 16%,transparent)}
+.stat{border-bottom:4px solid var(--l2)}
+.deco{font-size:27px}
+.bg-art{opacity:.12}
+#fx .p{text-shadow:0 0 10px var(--l2)}
+.theme{position:relative;transition:transform .2s,box-shadow .2s}
+.theme:hover{transform:translateY(-4px)}
+.theme.sel{border:3px solid var(--l2);box-shadow:0 8px 22px color-mix(in srgb,var(--main) 45%,transparent)}
+.theme.sel::after{content:"✓ مفعّل";position:absolute;top:6px;right:6px;background:#fff;color:#222;font-size:12px;font-weight:700;padding:3px 9px;border-radius:20px}
+.prev{position:relative;padding:24px 8px 58px;font-size:34px}
+.prev svg{position:absolute;left:0;bottom:0;width:100%;height:58px}
+@keyframes float{50%{transform:translateY(-7px)}}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.hero::after,.lhead::after,.hero .art,.lhead .art{animation:none}.theme:hover{transform:none}}
+
+/* شكل حديث */
+.card{border:1px solid #ffffffaa;border-radius:22px;padding:18px;background:#ffffffe6;box-shadow:0 10px 30px color-mix(in srgb,var(--main) 14%,transparent)}
+.card h3{color:var(--main)}
+.stat{background:#fff;border-radius:20px;box-shadow:0 6px 18px color-mix(in srgb,var(--main) 14%,transparent)}
+input,select{border-radius:14px;background:#fff}
+input:focus,select:focus{outline:0;border-color:var(--main);box-shadow:0 0 0 4px color-mix(in srgb,var(--main) 20%,transparent)}
+button{border-radius:14px;font-weight:600;transition:transform .15s,filter .15s}
+button:hover{filter:brightness(1.1)}
+button:active{transform:scale(.96)}
+aside button{border-radius:30px;margin-bottom:3px}
+aside button.on{background:#fff;color:var(--main)}
+#login{flex-direction:column;justify-content:safe center;gap:14px;background:radial-gradient(circle at 80% 12%,#ffffff55,transparent 22%),linear-gradient(170deg,color-mix(in srgb,var(--main) 45%,#000),var(--main) 60%,color-mix(in srgb,var(--main) 45%,#fff))}
+.lbox{flex-shrink:0;border-radius:30px;background:#ffffffee;backdrop-filter:blur(14px);border:1px solid #fff;box-shadow:0 24px 60px #0007;animation:pop .6s ease-out}
+.lbody{padding:22px}
+.tabs{background:#e9eef7;border-radius:30px;padding:5px}
+.tabs button{border-radius:30px;background:transparent}
+.lbody #lGo{padding:15px;font-size:17px;border-radius:30px;background:linear-gradient(135deg,var(--main),color-mix(in srgb,var(--main) 65%,#fff))}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:41}
+@keyframes pop{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:750px){
+  aside{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px}
+  aside h2,aside p{display:none}
+  aside button,aside button.red{width:auto;flex-shrink:0;white-space:nowrap;margin:0}
+}
+@media(prefers-reduced-motion:reduce){#snow{display:none}.lbox{animation:none}}
+
+/* شكل أوضح */
+body{font-size:17px}
+main{max-width:1100px}
+.hero{border:0;border-bottom:8px solid var(--l2);border-radius:32px;padding-top:44px}
+.hero h1{font-size:44px;font-weight:900}
+.hero p{font-size:18px;font-weight:600}
+#home .stat{background:linear-gradient(145deg,var(--main),color-mix(in srgb,var(--main) 68%,#000));color:#fff;font-weight:700;border-bottom:6px solid var(--l2);padding:18px}
+#home .stat b{font-size:42px}
+.card{background:#fff;border:2px solid color-mix(in srgb,var(--main) 22%,#fff)}
+.card h3{font-size:21px;font-weight:800;border-inline-start:7px solid var(--main);padding-inline-start:10px}
+input,select{border:2px solid color-mix(in srgb,var(--main) 30%,#fff);font-size:16px;padding:13px}
+button{font-size:16px;font-weight:700}
+.deco{font-size:32px;opacity:1}
+.bg-art{opacity:.16}
+@media(max-width:750px){.hero h1{font-size:34px}}
+
 @media print{
-  aside,.hero,.deco,.bg-art,#fx,#login,section,.noprint,dialog{display:none!important}
+  #snow,aside,.hero,.deco,.bg-art,#fx,#login,section,.noprint,dialog{display:none!important}
   body{display:block;background:#fff}
   main{max-width:none;padding:0}
   #codes{display:block!important}
@@ -102,6 +170,7 @@ details summary{cursor:pointer;font-size:13px;color:#555;margin-top:10px}
 <body class="loggedout">
 <div class="bg-art" id="bgArt"></div>
 <div id="fx"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 
 <div id="login">
   <div class="lbox">
@@ -327,16 +396,16 @@ function lily(x){return '<line x1="'+x+'" y1="80" x2="'+x+'" y2="64" stroke="#55
 function rays(cx,cy,r1,r2,n,c){let s='';for(let i=0;i<n;i++){const a=Math.PI+i*Math.PI/(n-1);s+='<line x1="'+(cx+r1*Math.cos(a)).toFixed(1)+'" y1="'+(cy+r1*Math.sin(a)).toFixed(1)+'" x2="'+(cx+r2*Math.cos(a)).toFixed(1)+'" y2="'+(cy+r2*Math.sin(a)).toFixed(1)+'" stroke="'+c+'" stroke-width="3" stroke-linecap="round"/>'}return s}
 
 const THEMES={
-  normal:{t:'وسم عادي',a:'🙏',s:'حضور المخدومين - يوم جديد مع كل يوم جديد',c:'#0f2a4d',bg:'#f2f4f8',tint:'#eef3ff',hero:'linear-gradient(180deg,#ffffff,#e3ebf7)',ht:'#222',art:'🙏 ✝️ 🕊️ 📖',fx:{mode:'twinkle',ch:['✨'],n:6},
-    scene:()=>svg('<path d="M0 90V60Q200 32 400 58T800 52V90Z" fill="#c8d6ea"/><path d="M0 90V74Q250 50 500 72T800 66V90Z" fill="#a9bddb"/>'+cross(400,28,38,'#0f2a4d'))},
+  normal:{t:'وسم عادي',a:'🙏',s:'حضور المخدومين - يوم جديد مع كل يوم جديد',c:'#6d1a36',bg:'#f8f2f4',tint:'#f6e7ec',hero:'linear-gradient(160deg,#8a2244,#4a0f22)',ht:'#fff',art:'🙏 ✝️ 🕊️ 📖',fx:{mode:'twinkle',ch:['✨'],n:6},
+    scene:()=>svg('<path d="M0 90V60Q200 32 400 58T800 52V90Z" fill="#e3c3cd"/><path d="M0 90V74Q250 50 500 72T800 66V90Z" fill="#cf9dac"/>'+cross(400,28,38,'#ffd54f'))},
   christmas:{t:'وسم الكريسماس',a:'🎄🎁❄️⭐',s:'Merry Christmas',c:'#0b6b3a',bg:'#e8f5e9',tint:'#dff2e3',hero:'linear-gradient(135deg,#0b6b3a,#14532d 60%,#9b1c1c)',ht:'#fff',art:'🎄 🎁 ❄️ ⭐ 🎅 🔔',fx:{mode:'fall',ch:['❄️','✨','❄️','⭐'],n:20},
     scene:()=>svg('<path d="M0 90V70Q200 58 400 70T800 68V90Z" fill="#fff"/>'+tree(60,.8)+tree(170,.8)+tree(255,.6)+tree(545,.6)+tree(630,.8)+tree(740,.8)+gift(350,'#e53935')+gift(372,'#1e88e5')+gift(394,'#fdd835')+gift(416,'#8e24aa'))},
   milad:{t:'عيد الميلاد المجيد',a:'⭐👶🌟🐑',s:'ميلاد مجيد - المجد لله في الأعالي وعلى الأرض السلام',c:'#0a2a6b',bg:'#e8eefc',tint:'#e1e9fb',hero:'linear-gradient(180deg,#071439,#1a3a8f)',ht:'#fff',art:'⭐ 👶 🌟 🐑 ✨ 🕊️',fx:{mode:'twinkle',ch:['✨','⭐','🌟','✨'],n:22},
     scene:()=>svg('<polygon points="400,14 352,90 448,90" fill="#ffe082" opacity=".22"/><polygon points="'+starPts(400,16,13)+'" fill="#ffd54f"/><circle cx="120" cy="20" r="1.8" fill="#fff"/><circle cx="260" cy="34" r="1.5" fill="#fff"/><circle cx="560" cy="26" r="1.8" fill="#fff"/><circle cx="700" cy="14" r="1.5" fill="#fff"/><path d="M0 90V64Q200 46 400 64T800 58V90Z" fill="#0b1a3f"/><polygon points="370,66 400,46 430,66" fill="#5d4037"/><rect x="376" y="66" width="48" height="18" fill="#795548"/><rect x="394" y="70" width="12" height="14" fill="#ffe082"/>')},
   ghatas:{t:'عيد الغطاس',a:'💧🕊️🌊',s:'عيد الغطاس المجيد',c:'#0a7bb8',bg:'#e0f4ff',tint:'#d3efff',hero:'linear-gradient(180deg,#0a7bb8,#064e7d)',ht:'#fff',art:'💧 🕊️ 🌊 💧 ✝️',fx:{mode:'rise',ch:['💧','💦','💧'],n:18},
     scene:()=>svg(wave(46,10,'#4fc3f7',.55)+wave(58,12,'#29b6f6',.7)+wave(70,10,'#0277bd',.9)+'<text x="400" y="40" font-size="30" text-anchor="middle">🕊️</text>')},
-  nayrouz:{t:'عيد النيروز',a:'🍇🌴🌿✝️',s:'عيد النيروز - رأس السنة القبطية',c:'#2e7d32',bg:'#edf7ed',tint:'#e1f2e1',hero:'linear-gradient(135deg,#2e7d32,#1b5e20)',ht:'#fff',art:'🍇 🌴 🌿 🍃 ✝️',fx:{mode:'fall',ch:['🍃','🍇','🌿','🍂'],n:16},
-    scene:()=>svg('<circle cx="720" cy="26" r="14" fill="#ffd54f"/><path d="M0 90V62Q200 46 400 62T800 56V90Z" fill="#558b2f"/><path d="M0 90V76Q250 60 500 76T800 70V90Z" fill="#33691e"/>'+grapes(110,66)+grapes(300,66)+grapes(500,66)+grapes(690,66))},
+  nayrouz:{t:'عيد النيروز',a:'🍇🌴🌿✝️',s:'عيد النيروز - رأس السنة القبطية',c:'#c62828',bg:'#fdeeee',tint:'#fbdede',hero:'linear-gradient(135deg,#d32f2f,#8e0000)',ht:'#fff',art:'🍇 🌴 🌿 🍃 ✝️',fx:{mode:'fall',ch:['🍁','🍇','🍒','🍂'],n:16},
+    scene:()=>svg('<circle cx="720" cy="26" r="14" fill="#ffd54f"/><path d="M0 90V62Q200 46 400 62T800 56V90Z" fill="#b71c1c"/><path d="M0 90V76Q250 60 500 76T800 70V90Z" fill="#7f0000"/>'+grapes(110,66)+grapes(300,66)+grapes(500,66)+grapes(690,66))},
   qiyama:{t:'عيد القيامة',a:'🕯️🌸✨🪨',s:'المسيح قام - بالحقيقة قام',c:'#b8860b',bg:'#fff8e1',tint:'#fff1c4',hero:'linear-gradient(180deg,#fff3c4,#ffd966)',ht:'#4a3200',art:'🕯️ 🌸 ✨ 🌷 ✝️',fx:{mode:'rise',ch:['🌸','✨','🌷','🌸'],n:16},
     scene:()=>svg(rays(400,70,32,52,9,'#ffb300')+'<circle cx="400" cy="70" r="26" fill="#ffca28"/><path d="M0 90V68Q200 54 400 68T800 62V90Z" fill="#7cb342"/><path d="M590 76V56Q620 32 650 56V76Z" fill="#8d6e63"/><path d="M606 76V62Q620 48 634 62V76Z" fill="#3e2723"/><circle cx="668" cy="70" r="11" fill="#a1887f"/>'+lily(130)+lily(165)+lily(200)+lily(240))},
   alam:{t:'أسبوع الآلام',a:'✝️🕯️',s:'أسبوع الآلام',c:'#3a2a5a',bg:'#f0eef5',tint:'#e7e2f1',hero:'linear-gradient(180deg,#3a2a5a,#150c26)',ht:'#fff',art:'✝️ 🕯️ ✝️ 🕯️',fx:{mode:'twinkle',ch:['🕯️','✝️'],n:8},
@@ -677,9 +746,10 @@ function startFx(){
   const box=$('fx');box.innerHTML='';
   if(localStorage.getItem('beso_fx')==='0')return;
   const f=THEMES[curTheme()].fx;if(!f||!f.n)return;
-  for(let i=0;i<f.n;i++){
+  const count=Math.round(f.n*(window.innerWidth<750?.25:.4));
+  for(let i=0;i<count;i++){
     const s=document.createElement('span');s.className='p';s.textContent=f.ch[i%f.ch.length];
-    s.style.fontSize=(14+Math.random()*18)+'px';
+    s.style.fontSize=(15+Math.random()*22)+'px';
     s.style.left=(Math.random()*100)+'%';
     s.style.setProperty('--dx',(Math.random()*80-40)+'px');
     const dur=f.mode==='twinkle'?2+Math.random()*3:8+Math.random()*10;
@@ -690,10 +760,23 @@ function startFx(){
     box.appendChild(s);
   }
 }
+const LIGHTS={normal:['#a83255','#c8a24a'],christmas:['#ff3b3b','#ffd54f'],milad:['#ffffff','#ffd54f'],ghatas:['#ffffff','#81d4fa'],nayrouz:['#ff8a80','#ffd54f'],qiyama:['#ff7043','#ffb300'],alam:['#b39ddb','#8e6bbf']};
+function burst(){
+  if(localStorage.getItem('beso_fx')==='0'||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const ch=THEMES[curTheme()].fx.ch;
+  for(let i=0;i<12;i++){
+    const e=document.createElement('span');e.textContent=ch[i%ch.length];
+    e.style.cssText='position:absolute;left:50%;top:45%;font-size:'+(18+Math.random()*24)+'px';
+    $('fx').appendChild(e);
+    if(!e.animate){e.remove();continue}
+    const a=Math.random()*Math.PI*2,d=120+Math.random()*Math.max(innerWidth,innerHeight)/2;
+    e.animate([{transform:'translate(0,0) scale(.3)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) rotate(360deg) scale(1.3)',opacity:0}],{duration:1100+Math.random()*700,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'}).onfinish=()=>e.remove();
+  }
+}
 function applyTheme(){
   const t=THEMES[curTheme()];
   const r=document.documentElement.style;
-  r.setProperty('--main',t.c);r.setProperty('--bg',t.bg);r.setProperty('--tint',t.tint);r.setProperty('--hero',t.hero);r.setProperty('--ht',t.ht);
+  const L=LIGHTS[curTheme()];r.setProperty('--l1',L[0]);r.setProperty('--l2',L[1]);r.setProperty('--main',t.c);r.setProperty('--bg',t.bg);r.setProperty('--tint',t.tint);r.setProperty('--hero',t.hero);r.setProperty('--ht',t.ht);
   $('art').textContent=t.a;$('lArt').textContent=t.a;$('sub').textContent=t.s;$('bgArt').textContent=t.art;
   const sc=t.scene();$('scene').innerHTML=sc;$('lScene').innerHTML=sc;
   const toks=t.art.split(' ').filter(Boolean);let d=[];
@@ -701,7 +784,7 @@ function applyTheme(){
   $('deco').textContent=curTheme()==='normal'?'':d.join(' ');
   startFx();
 }
-function setTheme(k){if(!THEMES[k])k='normal';store('beso_theme',k);applyTheme();render()}
+function setTheme(k){if(!THEMES[k])k='normal';store('beso_theme',k);applyTheme();render();burst()}
 
 /* العرض */
 function show(id){
@@ -762,7 +845,7 @@ function render(){
   $('repBody').innerHTML=rep.rows.map(r=>'<tr><td>'+esc(r.name)+'</td><td>'+r.total+'</td><td>'+r.present+'</td><td>'+r.late+'</td><td>'+r.pct+'%</td><td>'+esc(r.first)+'</td><td>'+esc(r.last)+'</td></tr>').join('')||'<tr><td colspan="7" class="small">مفيش بيانات</td></tr>';
 
   const cur=curTheme();
-  $('thGrid').innerHTML=Object.keys(THEMES).map(k=>{const t=THEMES[k];return '<div class="mini theme'+(cur===k?' sel':'')+'" data-theme="'+k+'"><div style="background:'+t.hero+';color:'+t.ht+';padding:14px;font-size:34px">'+t.a+'</div><div style="padding:8px"><b>'+t.t+'</b><div class="small">'+esc(t.s)+'</div></div></div>'}).join('');
+  $('thGrid').innerHTML=Object.keys(THEMES).map(k=>{const t=THEMES[k];return '<div class="mini theme'+(cur===k?' sel':'')+'" data-theme="'+k+'"><div class="prev" style="background:'+t.hero+';color:'+t.ht+'">'+t.a+t.scene()+'</div><div style="padding:8px"><b>'+t.t+'</b><div class="small">'+esc(t.s)+'</div></div></div>'}).join('');
 
   $('defWarn').hidden=!(adm&&adminPass()==='1234');
   $('phoneState').textContent=localStorage.getItem('beso_rphone')?'رقم الاسترجاع متسجل (آخر 3 أرقام: '+localStorage.getItem('beso_rphone').slice(-3)+')':'لسه مفيش رقم استرجاع - سجّل واحد دلوقتي.';
@@ -946,6 +1029,25 @@ async function dlCard(p){
   const blob=await new Promise(r=>c.toBlob(r,'image/png'));
   await saveFile('QR-'+p.name.replace(/[^\w\u0600-\u06FF]+/g,'-')+'.png',blob);
 }
+
+/* التلج */
+function initSnow(){
+  const c=$('snow'),g=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
+  const fl=Array.from({length:innerWidth<750?30:60},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3.2,p:Math.random()*6}));
+  function draw(t){
+    requestAnimationFrame(draw);
+    if(c.width!==c.clientWidth||c.height!==c.clientHeight){c.width=c.clientWidth;c.height=c.clientHeight}
+    g.clearRect(0,0,c.width,c.height);
+    if(still.matches||localStorage.getItem('beso_fx')==='0')return;
+    g.fillStyle='#fff';g.shadowColor='#4f7fc4';g.shadowBlur=4;
+    fl.forEach(f=>{
+      f.y+=f.r*.00045;if(f.y>1){f.y=0;f.x=Math.random()}
+      g.beginPath();g.arc(f.x*c.width+Math.sin(t/900+f.p)*14,f.y*c.height,f.r,0,7);g.fill();
+    });
+  }
+  requestAnimationFrame(draw);
+}
+initSnow();
 
 /* التشغيل */
 applyTheme();
